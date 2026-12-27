@@ -26,8 +26,8 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
       </h1>
       <p class="lede who">
         I’m Meet, a Business Informatics student at Furtwangen University.
-        <span data-only="ai">I design tests for AI agents at Datacurve, and I traded derivatives for almost three years before that.</span>
-        <span data-only="quant">I traded derivatives for almost three years, and now I design tests for AI agents at Datacurve.</span>
+        <span data-only="ai">I build LLM agents and machine learning models, and I design tests for AI agents as a freelancer for Datacurve.</span>
+        <span data-only="quant">I traded derivatives for almost three years, and now I design tests for AI agents as a freelancer for Datacurve.</span>
         <b>I’m looking for a mandatory internship.</b>
       </p>
       <div class="cta">
@@ -71,7 +71,7 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
     <article class="feat f-third" data-only="ai">
       <div class="txt">
         <h2 class="h2">Exams that AI agents can’t ace</h2>
-        <p class="lede">At Datacurve I design challenges for AI agents. If an agent scores above 0.8, the challenge is too easy and gets rejected. Each dot is one agent’s attempt at one of my designs.</p>
+        <p class="lede">As a freelancer for Datacurve I design challenges for AI agents. If an agent scores above 0.8, the challenge is too easy and gets rejected. Each dot is one agent’s attempt at one of my designs.</p>
         <p class="go"><a class="btn btn--solid" href="/work/benchmark-design">How I design them</a></p>
       </div>
       <div class="panel" data-reveal><AgentScores /></div>
@@ -114,11 +114,11 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
   </section>
 
   <section id="about" class="container section about">
-    <h2 class="h2">From a trading desk to testing AI</h2>
-    <p class="lede story">Trading taught me to distrust results that look too good. I now do the same with AI: check the data, look for shortcuts, and only believe a number that holds on data the model has never seen.</p>
+    <h2 class="h2"><span data-only="ai">Building AI and testing it</span><span data-only="quant">From a trading desk to testing AI</span></h2>
+    <p class="lede story"><span data-only="ai">Designing tests for AI agents taught me to distrust results that look too good. So I check the data, look for shortcuts, and only believe a number that holds on data the model has never seen.</span><span data-only="quant">Trading taught me to distrust results that look too good. I now do the same with AI: check the data, look for shortcuts, and only believe a number that holds on data the model has never seen.</span></p>
     <div class="cv-grid">
       {experience.map((e) => (
-        <div class="job">
+        <div class="job" data-only={e.only}>
           <p class="when tnum">{e.period}</p>
           <div><h3 class="h3">{e.title}</h3><p class="org">{e.org}, {e.note}</p><p class="muted">{e.text}</p>{e.href && <a class="link" href={e.href}>{e.link}</a>}</div>
         </div>

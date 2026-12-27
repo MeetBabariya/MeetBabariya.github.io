@@ -12,14 +12,14 @@ export const person = {
   cv: { ai: '/Meet_Babariya_AI_CV.pdf', quant: '/Meet_Babariya_Quant_CV.pdf' },
 } as const;
 
-export const experience = [
+export const experience: { org: string; note: string; title: string; period: string; text: string; href?: string; link?: string; only?: Lens }[] = [
   {
-    org: 'Datacurve', note: 'Y Combinator start-up, remote', title: 'ML Benchmark Engineer (contract)', period: 'Sep 2026 to now',
+    org: 'Datacurve', note: 'Y Combinator start-up, remote', title: 'ML Benchmark Engineer (freelance)', period: 'Sep 2026 to now',
     text: 'I design the challenges used to train and test AI agents: the data, the scoring and a reference solution. More than 25 designs so far.',
     href: '/work/benchmark-design', link: 'How I design a benchmark',
   },
   {
-    org: 'Jainam Broking', note: 'Surat, India', title: 'Derivatives Trader', period: 'Apr 2022 to Dec 2024',
+    org: 'Jainam Broking', note: 'Surat, India', title: 'Derivatives Trader', period: 'Apr 2022 to Dec 2024', only: 'quant',
     text: 'I created and backtested trading strategies, monitored open trades, kept positions delta-neutral and prepared equity research.',
   },
   {
