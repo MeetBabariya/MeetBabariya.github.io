@@ -1,0 +1,59 @@
+---
+const models = [['Black-Scholes', 'Black-Scholes'], ['Heston', 'Heston'], ['SABR', 'SABR'], ['SVI', 'SVI']];
+---
+<div class="smile" data-smile>
+  <div class="pick" role="group" aria-label="Pricing model">
+    {models.map(([id, n], i) => <button type="button" data-model={id} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}
+  </div>
+  <svg viewBox="0 0 640 340" role="img" aria-label="Market volatility quotes compared with the selected model" data-plot></svg>
+  <label class="exp"><span data-exp>Loading market data</span>
+    <input type="range" min="0" max="11" value="4" step="1" data-range aria-label="Option expiry" />
+  </label>
+  <p class="verdict" data-verdict aria-live="polite"></p>
+</div>
+<script>
+  import { loadVol, type Vol } from '@/lib/vol';
+  document.addEventListener('astro:page-load', () => {
+    const root = document.querySelector<HTMLElement>('[data-smile]'); if (!root) return;
+    const svg = root.querySelector('[data-plot]')!, range = root.querySelector<HTMLInputElement>('[data-range]')!;
+    const exp = root.querySelector('[data-exp]')!, verdict = root.querySelector('[data-verdict]')!;
+    let model = 'Black-Scholes', v: Vol;
+    const at = (g: number[], y: number[], x: number) => { let i = g.findIndex((q) => q >= x); if (i < 1) i = i === 0 ? 1 : g.length - 1; const f = (x - g[i - 1]) / (g[i] - g[i - 1]); return y[i - 1] + (y[i] - y[i - 1]) * f; };
+    const draw = () => {
+      const s = v.smiles[+range.value], line = s.models[model];
+      const ks = s.k, x0 = Math.min(...ks), x1 = Math.max(...ks), pad = (x1 - x0) * 0.05;
+      const inside = s.grid.map((g, i) => [g, line[i]]).filter(([g]) => g >= x0 - pad && g <= x1 + pad);
+      const all = [...s.bid, ...s.ask, ...s.grid.flatMap((g, i) => (g >= x0 - pad && g <= x1 + pad ? ['Black-Scholes', 'Heston', 'SABR', 'SVI'].map((m) => s.models[m][i]) : []))].filter(Number.isFinite);
+      const lo = Math.min(...all) - 1, hi = Math.max(...all) + 1;
+      const X = (k: number) => 48 + ((k - x0 + pad) / (x1 - x0 + 2 * pad)) * 576, Y = (q: number) => 296 - ((q - lo) / (hi - lo)) * 276;
+      const step = (hi - lo) / 4;
+      svg.innerHTML = [0, 1, 2, 3, 4].map((i) => { const q = lo + i * step; return `<line x1="48" x2="624" y1="${Y(q)}" y2="${Y(q)}" class="g"/><text x="40" y="${Y(q) + 5}" text-anchor="end">${q.toFixed(0)}%</text>`; }).join('')
+        + ks.map((k, i) => `<line x1="${X(k)}" x2="${X(k)}" y1="${Y(s.bid[i])}" y2="${Math.min(Y(s.ask[i]), Y(s.bid[i]) - 3)}" class="q"/>`).join('')
+        + `<path d="M${inside.map(([g, q]) => `${X(g).toFixed(1)} ${Y(q).toFixed(1)}`).join('L')}" class="m"/>`
+        + `<text x="48" y="326">lower strikes</text><text x="624" y="326" text-anchor="end">higher strikes</text>`;
+      const hit = ks.filter((k, i) => { const q = at(s.grid, line, k); return q >= s.bid[i] - 1e-6 && q <= s.ask[i] + 1e-6; }).length;
+      exp.textContent = `Expires in ${s.days < 10 ? s.days.toFixed(1) : Math.round(s.days)} days`;
+      verdict.textContent = `${model} matches ${hit} of ${ks.length} market quotes.`;
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-model]').forEach((b) => b.addEventListener('click', () => {
+      model = b.dataset.model!; root.querySelectorAll('[data-model]').forEach((o) => o.setAttribute('aria-pressed', String(o === b))); if (v) draw();
+    }));
+    range.addEventListener('input', () => v && draw());
+    loadVol().then((d) => { v = d; range.max = String(d.smiles.length - 1); draw(); }).catch(() => { exp.textContent = 'Market data could not be loaded. Open the dashboard instead.'; });
+  });
+</script>
+<style>
+  .smile { display: grid; gap: 16px; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pick button { min-height: 42px; padding: 0 16px; border: 1.5px solid var(--rule-2); border-radius: 6px; font-weight: 600; font-size: 15px; transition: background var(--t-fast), color var(--t-fast); }
+  .pick button:hover { border-color: var(--accent); }
+  .pick button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  svg { width: 100%; height: auto; }
+  svg :global(.g) { stroke: var(--rule); }
+  svg :global(.q) { stroke: var(--fg); stroke-width: 5; opacity: 0.5; }
+  svg :global(.m) { fill: none; stroke: var(--hot); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  svg :global(text) { font-size: 13.5px; fill: var(--fg-3); }
+  .exp { display: grid; gap: 8px; font-weight: 600; font-size: 15px; }
+  input { width: 100%; accent-color: var(--accent); height: 24px; }
+  .verdict { font-size: 19px; font-weight: 650; min-height: 1.5em; }
+</style>

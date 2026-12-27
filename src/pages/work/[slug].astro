@@ -22,14 +22,17 @@ const d = entry.data;
 ---
 
 <Base title={`${d.title} — Meet Babariya`} description={d.summary}>
-  <article class="container cs">
-    <a href="/#work" class="back mono">← All work</a>
+  <article class="cs">
+    <div class="top"><div class="container">
+    <a href="/#work" class="back mono">← All projects</a>
 
     <header class="grid-12 cs-head">
       <p class="label kicker">{d.kicker}</p>
       <h1 class="cs-title" transition:name={`title-${entry.id}`}>{d.title}</h1>
       <p class="lede summary">{d.summary}</p>
     </header>
+    </div></div>
+    <div class="container">
 
     <dl class="meta grid-12">
       <div><dt class="label">Role</dt><dd>{d.role}</dd></div>
@@ -63,48 +66,49 @@ const d = entry.data;
     </div>
 
     <a class="next" href={`/work/${next.id}`}>
-      <span class="label">Next case study</span>
+      <span class="label">Next project</span>
       <span class="next-t">{next.data.title} <span aria-hidden="true">→</span></span>
     </a>
+    </div>
   </article>
 </Base>
 
 <style>
-  .cs { padding-top: clamp(40px, 6vw, 72px); }
-  .back { font-size: 12.5px; color: var(--fg-3); transition: color var(--t-fast); }
-  .back:hover { color: var(--fg); }
+  .top { background: var(--ground); color: var(--on-ground); padding-block: 36px clamp(48px, 6vw, 88px); transition: background 600ms var(--ease); }
+  .back { font-size: 16px; font-weight: 600; color: var(--on-ground-2); transition: color var(--t-fast); }
+  .back:hover { color: #fff; }
   .cs-head { margin-top: clamp(40px, 6vw, 80px); row-gap: 20px; }
   .cs-head > * { grid-column: 1 / span 10; }
-  .kicker { color: var(--accent); }
-  .cs-title { font-size: clamp(44px, 7.5vw, 104px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 560; }
+  .kicker, .summary { color: var(--on-ground-2); }
+  .cs-title { font-size: clamp(38px, 5.6vw, 84px); line-height: 1; letter-spacing: -0.035em; font-weight: 720; font-stretch: 116%; text-wrap: balance; }
   .summary { max-width: 38em; margin-top: 8px; }
 
-  .meta { margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--rule); padding-top: 18px; row-gap: 20px; }
+  .meta { margin-top: clamp(48px, 6vw, 80px); row-gap: 20px; }
   .meta > div { grid-column: span 3; }
   .meta dd { margin-top: 8px; font-size: 14.5px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 
   .metrics { list-style: none; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(var(--n), 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
   .metrics li { padding: 28px 20px 28px 0; display: grid; gap: 6px; }
   .metrics li + li { padding-left: 20px; border-left: 1px solid var(--rule); }
-  .mv { font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.045em; font-weight: 520; line-height: 1; }
+  .mv { font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.045em; font-weight: 700; line-height: 1; }
   .ml { font-size: 13.5px; }
 
   .body { margin-top: clamp(56px, 8vw, 104px); row-gap: 40px; }
   .stack { grid-column: 1 / span 3; }
-  .stack ul { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 6px; font-size: 12.5px; color: var(--fg-2); }
+  .stack ul { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 6px; font-size: 15px; color: var(--fg-2); }
   .prose { grid-column: 4 / span 8; }
 
   .next { display: grid; gap: 10px; margin-top: clamp(80px, 10vw, 140px); padding: 40px 0 clamp(60px, 8vw, 100px); border-top: 1px solid var(--rule); }
-  .next-t { font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.045em; font-weight: 540; transition: color var(--t-fast); }
+  .next-t { font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.045em; font-weight: 700; transition: color var(--t-fast); }
   .next:hover .next-t { color: var(--accent); }
 
   /* long-form typography for MDX */
-  .prose :global(h2) { font-size: 24px; letter-spacing: -0.03em; font-weight: 540; margin: 56px 0 14px; }
+  .prose :global(h2) { font-size: 24px; letter-spacing: -0.03em; font-weight: 700; margin: 56px 0 14px; }
   .prose :global(h2:first-child) { margin-top: 0; }
-  .prose :global(h3) { font-size: 17px; letter-spacing: -0.015em; font-weight: 540; margin: 32px 0 8px; }
-  .prose > :global(p), .prose > :global(ul) > :global(li), .prose > :global(ol) > :global(li) { font-size: 16.5px; line-height: 1.68; color: var(--fg-2); }
+  .prose :global(h3) { font-size: 17px; letter-spacing: -0.015em; font-weight: 700; margin: 32px 0 8px; }
+  .prose > :global(p), .prose > :global(ul) > :global(li), .prose > :global(ol) > :global(li) { font-size: 17.5px; line-height: 1.68; color: var(--fg-2); }
   .prose > :global(p + p) { margin-top: 16px; }
-  .prose :global(strong) { color: var(--fg); font-weight: 520; }
+  .prose :global(strong) { color: var(--fg); font-weight: 700; }
   .prose :global(a) { color: var(--fg); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; transition: text-decoration-color var(--t-fast); }
   .prose :global(a:hover) { text-decoration-color: var(--accent); }
   .prose > :global(ul), .prose > :global(ol) { margin: 14px 0; padding-left: 20px; display: grid; gap: 6px; }
@@ -112,7 +116,7 @@ const d = entry.data;
   .prose :global(blockquote) { margin: 32px 0; padding-left: 20px; border-left: 2px solid var(--accent); }
   .prose :global(blockquote p) { font-size: 20px; line-height: 1.45; letter-spacing: -0.015em; color: var(--fg); }
   .prose :global(table) { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14.5px; }
-  .prose :global(th) { text-align: left; font: 450 11.5px var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-3); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+  .prose :global(th) { text-align: left; font-size: 14px; font-weight: 600; color: var(--fg-3); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
   .prose :global(td) { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); color: var(--fg-2); font-variant-numeric: tabular-nums; }
   .prose :global(td:first-child) { color: var(--fg); }
 

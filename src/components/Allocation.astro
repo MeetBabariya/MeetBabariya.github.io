@@ -1,0 +1,28 @@
+---
+import data from '@/data/allocation.json';
+const short: Record<string, string> = { '60/40 benchmark': '60/40 portfolio', 'Max Sharpe (sample means)': 'Maximum Sharpe', 'Risk parity (ERC)': 'Risk parity', 'Black-Litterman (momentum views)': 'Black-Litterman', 'Insurer SAA (BL + Solvency limits)': 'Insurer limits' };
+const rows = [...data].sort((a, b) => b.sharpe - a.sharpe);
+---
+<table>
+  <caption class="sr-only">Sharpe ratio and largest loss of eight portfolio methods</caption>
+  <thead><tr><th>Method</th><th>Sharpe ratio</th><th class="r">Largest loss</th></tr></thead>
+  <tbody>
+    {rows.map((r, i) => (
+      <tr class:list={{ top: i === 0 }}>
+        <td>{short[r.name] ?? r.name}</td>
+        <td class="b"><span class="bar" style={`width:${(r.sharpe / 0.7) * 72}%`}></span><span class="tnum">{r.sharpe.toFixed(2)}</span></td>
+        <td class="r tnum">{r.dd.toFixed(0).replace('-', '−')}%</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  th { text-align: left; font-size: 14px; color: var(--fg-3); font-weight: 600; padding-bottom: 10px; }
+  td { padding: 9px 12px 9px 0; border-top: 1px solid var(--rule); }
+  .r { text-align: right; padding-right: 0; }
+  .b { width: 50%; }
+  .bar { display: inline-block; height: 14px; background: var(--rule-2); margin-right: 10px; vertical-align: -2px; border-radius: 2px; }
+  .top td { font-weight: 680; }
+  .top .bar { background: var(--hot); }
+</style>

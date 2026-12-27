@@ -1,0 +1,42 @@
+[
+ {
+  "name": "60/40 benchmark",
+  "sharpe": 0.66,
+  "dd": -28.9
+ },
+ {
+  "name": "Equal weight",
+  "sharpe": 0.57,
+  "dd": -22.3
+ },
+ {
+  "name": "Minimum variance",
+  "sharpe": 0.41,
+  "dd": -12.6
+ },
+ {
+  "name": "Max Sharpe (sample means)",
+  "sharpe": 0.42,
+  "dd": -26.6
+ },
+ {
+  "name": "Risk parity (ERC)",
+  "sharpe": 0.51,
+  "dd": -18.7
+ },
+ {
+  "name": "Hierarchical risk parity",
+  "sharpe": 0.4,
+  "dd": -14.2
+ },
+ {
+  "name": "Black-Litterman (momentum views)",
+  "sharpe": 0.5,
+  "dd": -21.6
+ },
+ {
+  "name": "Insurer SAA (BL + Solvency limits)",
+  "sharpe": 0.45,
+  "dd": -25.0
+ }
+]

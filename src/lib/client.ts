@@ -50,13 +50,6 @@ export function initGlobal() {
     const lensBtn = t.closest<HTMLElement>('[data-set-lens]');
     if (lensBtn) return setLens(lensBtn.dataset.setLens as Lens);
 
-    if (t.closest('[data-theme-toggle]')) {
-      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      root.dataset.theme = next;
-      store.set('theme', next);
-      return;
-    }
-
     const copy = t.closest<HTMLElement>('[data-copy]');
     if (copy) {
       navigator.clipboard?.writeText(copy.dataset.copy ?? '').then(() => {
@@ -90,8 +83,6 @@ let pageCleanup: Array<() => void> = [];
 
 /** Runs on first load and after every client-side navigation. */
 export function initPage() {
-  pageCleanup.forEach((fn) => fn());
-  pageCleanup = [];
   syncLensUI();
   root.classList.toggle('scrolled', scrollY > 8);
 
@@ -116,15 +107,9 @@ export function initPage() {
     pageCleanup.push(() => { io.disconnect(); clearTimeout(t); });
   }
 
-  // Stuttgart clock
-  const clocks = document.querySelectorAll<HTMLElement>('[data-clock]');
-  if (clocks.length) {
-    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
-    const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())));
-    tick();
-    const id = setInterval(tick, 15_000);
-    pageCleanup.push(() => clearInterval(id));
-  }
 }
+
+/** Tear down the old page before the next one's scripts start. */
+document.addEventListener('astro:before-swap', () => { pageCleanup.forEach((fn) => fn()); pageCleanup = []; });
 
 export const registerCleanup = (fn: () => void) => pageCleanup.push(fn);
