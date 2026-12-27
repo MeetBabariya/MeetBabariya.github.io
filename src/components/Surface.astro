@@ -22,8 +22,8 @@ import motor from '@/data/motor-surface.json';
     return Array.from({ length: NX }, (_, x) => { const u = x / (NX - 1); return lerp(sample(rows[i], u), sample(rows[j], u), q - i); });
   });
   const RAMP = {
-    ai: [[44, 72, 236], [126, 84, 232], [255, 106, 77], [255, 214, 178]],
-    quant: [[14, 112, 84], [74, 150, 96], [255, 122, 77], [255, 222, 178]],
+    ai: [[38, 32, 28], [72, 53, 39], [128, 92, 63], [214, 190, 166]],
+    quant: [[70, 48, 34], [104, 74, 53], [156, 117, 84], [228, 208, 188]],
   };
 
   document.addEventListener('astro:page-load', () => {
@@ -74,7 +74,7 @@ import motor from '@/data/motor-surface.json';
         ctx.beginPath();
         ctx.moveTo(P[y][x][0], P[y][x][1]); ctx.lineTo(P[y][x + 1][0], P[y][x + 1][1]);
         ctx.lineTo(P[y + 1][x + 1][0], P[y + 1][x + 1][1]); ctx.lineTo(P[y + 1][x][0], P[y + 1][x][1]); ctx.closePath();
-        ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.stroke();
+        ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.stroke();
       }
       dirty = Math.max(0, dirty - 1);
       if (visible && (!still || dirty > 0 || moving > 0.5)) kick();

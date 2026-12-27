@@ -1,16 +1,16 @@
 ---
 // Source for /og.png. Rendered once, screenshotted at 1200x630, never linked.
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/schibsted-grotesk/index.css';
 import '@/styles/global.css';
 import { Image } from 'astro:assets';
 import portrait from '@/assets/portrait-cut.png';
 ---
 <!doctype html>
 <html lang="en" data-lens="ai"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>OG</title></head>
-<body><div class="og"><div><h1>I build AI, then test if it's right.</h1><p>Meet Babariya, Stuttgart</p></div><Image src={portrait} alt="" /></div></body></html>
+<body><div class="og"><div><h1>I build AI, then test if it’s right.</h1><p>Meet Babariya, Stuttgart</p></div><Image src={portrait} alt="" /></div></body></html>
 <style>
   .og { position: relative; width: 1200px; height: 630px; padding: 72px; background: var(--ground); color: #fff; overflow: hidden; }
-  h1 { font-size: 84px; line-height: 1; letter-spacing: -0.035em; font-weight: 720; font-stretch: 116%; width: 680px; }
+  h1 { font-size: 84px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 600; width: 680px; }
   p { font-size: 30px; font-weight: 600; margin-top: 36px; }
   .og :global(img) { position: absolute; right: 0; bottom: -205px; height: 690px; width: auto; max-width: none; }
 </style>

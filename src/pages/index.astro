@@ -21,14 +21,14 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
     <Image src={portrait} alt="Meet Babariya, smiling, in a white shirt" class="me" widths={[480, 698]} sizes="(max-width: 860px) 78vw, 44vw" loading="eager" fetchpriority="high" quality={88} />
     <div class="container copy">
       <h1 class="display">
-        <span data-only="ai">I build AI, then test if it's right.</span>
+        <span data-only="ai">I build AI, then test if it’s right.</span>
         <span data-only="quant">I build risk models, then try to break them.</span>
       </h1>
       <p class="lede who">
-        I'm Meet, a Business Informatics student at Furtwangen University.
+        I’m Meet, a Business Informatics student at Furtwangen University.
         <span data-only="ai">I design tests for AI agents at Datacurve, and I traded derivatives for almost three years before that.</span>
         <span data-only="quant">I traded derivatives for almost three years, and now I design tests for AI agents at Datacurve.</span>
-        <b>I'm looking for a mandatory internship.</b>
+        <b>I’m looking for a mandatory internship.</b>
       </p>
       <div class="cta">
         <a class="btn btn--white" href={person.cv.ai} data-cv-link target="_blank">Download CV</a>
@@ -45,7 +45,7 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
     <article class="feat f-motor">
       <div class="txt">
         <h2 class="h2">Ask an EV motor how hot it is</h2>
-        <p class="lede">You can't put a thermometer on a magnet spinning at 6,000 rpm. My model estimates its temperature from signals a car already has, and an AI assistant answers questions about it.</p>
+        <p class="lede">You can’t put a thermometer on a magnet spinning at 6,000 rpm. My model estimates its temperature from signals a car already has, and an AI assistant answers questions about it.</p>
         <dl>
           <div><dt>Error on unseen test drives</dt><dd>1.50 K²</dd><dd class="cmp">best published model: 2.87</dd></div>
           <div><dt>Assistant test questions passed</dt><dd>13 of 13</dd></div>
@@ -70,8 +70,8 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
 
     <article class="feat f-third" data-only="ai">
       <div class="txt">
-        <h2 class="h2">Exams that AI agents can't ace</h2>
-        <p class="lede">At Datacurve I design challenges for AI agents. If an agent scores above 0.8, the challenge is too easy and gets rejected. Each dot is one agent's attempt at one of my designs.</p>
+        <h2 class="h2">Exams that AI agents can’t ace</h2>
+        <p class="lede">At Datacurve I design challenges for AI agents. If an agent scores above 0.8, the challenge is too easy and gets rejected. Each dot is one agent’s attempt at one of my designs.</p>
         <p class="go"><a class="btn btn--solid" href="/work/benchmark-design">How I design them</a></p>
       </div>
       <div class="panel" data-reveal><AgentScores /></div>
@@ -130,7 +130,7 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
 
 <style>
   .hero { position: relative; background: var(--ground); color: var(--on-ground); min-height: min(860px, calc(100svh - 68px)); overflow: hidden; display: flex; align-items: center; touch-action: pan-y; transition: background 600ms var(--ease); }
-  .stage { position: absolute; inset: 0; cursor: grab; -webkit-mask-image: linear-gradient(to right, transparent 38%, #000 56%); mask-image: linear-gradient(to right, transparent 38%, #000 56%); }
+  .stage { position: absolute; inset: 0; cursor: grab; -webkit-mask-image: linear-gradient(to right, transparent 50%, #000 68%); mask-image: linear-gradient(to right, transparent 50%, #000 68%); }
   .stage:active { cursor: grabbing; }
   .me { position: absolute; bottom: 0; right: max(0px, calc((100vw - var(--max)) / 2 - 20px)); width: auto; max-width: none; height: min(112%, 900px, 60vw); translate: 0 30%; pointer-events: none; user-select: none; animation: rise 900ms var(--ease) both; }
   @keyframes rise { from { transform: translateY(40px); } }
@@ -138,7 +138,7 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
   .copy > * { max-width: min(640px, 48vw); }
   .copy > h1 { max-width: min(720px, 54vw); }
   .copy a, .copy h1, .copy p { pointer-events: auto; }
-  .hero .display { font-size: clamp(42px, 5.2vw, 80px); }
+  .hero .display { font-size: clamp(42px, 5.1vw, 78px); }
   .who { margin-top: 26px; max-width: 30em; color: var(--on-ground-2); }
   .who b { color: #fff; }
   .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
@@ -152,9 +152,9 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
   .feat dl { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px 40px; }
   .feat dt { font-size: 15px; color: var(--fg-2); }
   .feat dl div { display: flex; flex-direction: column; }
-  .feat dd { font-size: 32px; font-weight: 720; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.2; }
-  .feat dd.cmp { font-size: 15px; font-weight: 450; font-stretch: 100%; letter-spacing: 0; color: var(--fg-2); }
-  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; font-weight: 600; }
+  .feat dd { font-size: 30px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
+  .feat dd.cmp { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--fg-2); }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; font-weight: 500; }
   .panel { background: var(--bg-raised); border-radius: 10px; padding: clamp(18px, 2.6vw, 38px); min-width: 0; }
 
   .more ul { list-style: none; padding: 0; margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 5vw, 84px); }
@@ -165,7 +165,7 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
   .sub { margin-top: 14px; }
   .results ol { list-style: none; padding: 0; margin-top: 48px; }
   .results li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 2.6fr) minmax(0, 5.4fr); gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid var(--rule); }
-  .num { font-size: clamp(32px, 4vw, 58px); font-weight: 720; font-stretch: 112%; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .num { font-size: clamp(30px, 3.2vw, 46px); font-weight: 500; letter-spacing: -0.025em; line-height: 1; }
   .track { position: relative; height: 34px; }
   .track::before { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 8px; background: var(--rule); border-radius: 2px; }
   .track span { position: absolute; top: 0; width: 6px; height: 24px; margin-left: -3px; background: var(--hot); border-radius: 2px; }
@@ -176,11 +176,11 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
   .cv-grid { margin-top: 56px; }
   .job { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px; padding: 28px 0; border-top: 1px solid var(--rule-2); }
   .job > div { max-width: 42em; }
-  .when { font-weight: 600; color: var(--fg-2); }
-  .org { font-weight: 600; margin: 4px 0 8px; }
-  .job .link { display: inline-block; margin-top: 10px; font-weight: 600; }
+  .when { font-weight: 500; color: var(--fg-2); }
+  .org { font-weight: 500; margin: 4px 0 8px; }
+  .job .link { display: inline-block; margin-top: 10px; font-weight: 500; }
   .skills { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--rule-2); display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 4vw, 64px); }
-  .skills dt { font-weight: 700; margin-bottom: 6px; }
+  .skills dt { font-weight: 600; margin-bottom: 6px; }
   .skills dd { color: var(--fg-2); }
 
   @media (max-width: 1000px) { .feat { grid-template-columns: 1fr; } .skills { grid-template-columns: 1fr 1fr; } }

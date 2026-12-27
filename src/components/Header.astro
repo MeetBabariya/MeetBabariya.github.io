@@ -24,17 +24,17 @@ const nav = [
 <style>
   .site-header { position: sticky; top: 0; z-index: 40; background: var(--ground); color: var(--on-ground); transition: background 600ms var(--ease); }
   .bar { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .wordmark { font-weight: 720; font-stretch: 112%; font-size: 18px; letter-spacing: -0.01em; white-space: nowrap; }
+  .wordmark { font-weight: 600; font-size: 18px; letter-spacing: -0.01em; white-space: nowrap; }
   .nav { display: flex; gap: 30px; margin-left: auto; margin-right: 12px; }
-  .nav a { font-size: 16px; font-weight: 520; padding: 10px 0; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .nav a { font-size: 16px; font-weight: 400; padding: 10px 0; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .nav a:hover, .cv:hover { text-decoration: underline; }
   .controls { display: flex; align-items: center; gap: 18px; }
   .lens { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 42px; padding: 4px; background: var(--ground-2); border-radius: 6px; transition: background 600ms; }
-  .lens button { position: relative; z-index: 1; min-width: 64px; font-size: 15px; font-weight: 620; color: #fff; transition: color var(--t-med); }
-  .lens button[aria-checked='true'] { color: #0e1116; }
+  .lens button { position: relative; z-index: 1; min-width: 64px; font-size: 15px; font-weight: 500; color: #fff; transition: color var(--t-med); }
+  :global(html[data-lens='ai']) [data-set-lens='ai'], :global(html[data-lens='quant']) [data-set-lens='quant'] { color: #161412; }
   .thumb { position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); border-radius: 4px; background: #fff; transition: transform var(--t-med) var(--ease); }
   :global(html[data-lens='quant']) .thumb { transform: translateX(100%); }
-  .cv { font-weight: 650; padding: 10px 2px; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .cv { font-weight: 500; padding: 10px 2px; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   @media (max-width: 860px) { .nav { display: none; } }
   @media (max-width: 420px) { .lens button { min-width: 54px; } .controls { gap: 12px; } .bar { gap: 10px; } .wordmark { font-size: 16px; } }
 </style>
