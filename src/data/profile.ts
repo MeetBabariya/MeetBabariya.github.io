@@ -14,6 +14,10 @@ export const person = {
 
 export const experience: { org: string; note: string; title: string; period: string; text: string; href?: string; link?: string; only?: Lens }[] = [
   {
+    org: 'micro1', note: 'US company, remote', title: 'AI Trainer, ML Engineering (freelance)', period: 'Nov 2026 to now',
+    text: 'I build coding tasks that test AI agents, each with a Docker environment, a reference solution and hidden tests. I also review agent runs to find out if a failure comes from the model or from the task.',
+  },
+  {
     org: 'Datacurve', note: 'Y Combinator start-up, remote', title: 'ML Benchmark Engineer (freelance)', period: 'Sep 2026 to now',
     text: 'I design the challenges used to train and test AI agents: the data, the scoring and a reference solution. More than 25 designs so far.',
     href: '/work/benchmark-design', link: 'How I design a benchmark',
