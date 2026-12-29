@@ -1,19 +1,19 @@
 ---
 title: Financial Filings RAG
 kicker: RAG · grounded QA over SEC filings
-summary: Ask plain-English questions about a 10-K or 10-Q and get an answer generated only from the filing itself, with numbered citations to the passages used. If the filing doesn't support an answer, the system says so instead of guessing.
+summary: Ask a question about a company's annual report and get an answer based only on the filing, with numbered sources. In the final test, 48 of 50 answers were correct on 25 companies it had not seen before.
 year: '2026'
 role: Solo project
 status: Open source
-stack: [Python, Claude API, sentence-transformers, ChromaDB, SEC EDGAR, Streamlit]
+stack: [Python, Claude API, BM25, sentence-transformers, ChromaDB, SEC EDGAR, Streamlit]
 track: ai
 order: { ai: 3, quant: 4 }
-headline: { value: '[n]', label: 'every claim cited or refused' }
+headline: { value: '48 / 50', label: 'correct on 25 unseen companies' }
 metrics:
-  - { value: '1,200', label: 'characters per chunk' }
-  - { value: '200', label: 'characters of overlap' }
-  - { value: 'top-6', label: 'passages retrieved per query' }
-  - { value: '$0', label: 'embedding cost (runs locally)' }
+  - { value: '19 → 47', label: 'of 50 development questions, before and after' }
+  - { value: '0', label: 'wrong figures in the final test' }
+  - { value: '10 / 10', label: 'unanswerable questions recognised' }
+  - { value: '$0', label: 'indexing and search cost (runs locally)' }
 links:
   - { label: 'GitHub', href: 'https://github.com/MeetBabariya/financial-filings-rag' }
 ---
@@ -27,20 +27,30 @@ Ask an LLM about one company's latest filing and it will answer confidently from
 <Figure n="01" title="From filing to cited answer">
   <Pipeline steps={[
     { k: 'ingest', t: 'Fetch filing', d: 'SEC EDGAR by ticker, or a local PDF/HTML' },
-    { k: 'chunk', t: 'Overlapping windows', d: '1,200 chars, 200 overlap' },
+    { k: 'chunk', t: 'Table-aware passages', d: 'about 1,500 characters, cut between rows' },
     { k: 'embed', t: 'Local embeddings', d: 'all-MiniLM-L6-v2, no API cost' },
-    { k: 'retrieve', t: 'Vector search', d: 'ChromaDB, top-6 passages' },
+    { k: 'retrieve', t: 'Keywords + meaning', d: '6 BM25 and 2 embedding matches' },
     { k: 'generate', t: 'Grounded answer', d: 'Claude cites [n] or refuses' },
   ]} />
 </Figure>
 
+## Results
+
+| Version | Questions | Correct |
+|---|---|---|
+| First version (embeddings only) | 50 development questions | 19 |
+| Current version | the same 50 questions | 47 |
+| Current version | **50 final questions, 25 other companies** | **48** |
+
+The correct answers come from the figures companies report to the SEC as structured data. The final questions were run once, after the code was frozen. Both misses were "not available" replies.
+
 ## Design decisions
 
-- **Overlapping character windows.** Filings bury key numbers mid-paragraph. A 200-character overlap stops a figure and its label from landing in different chunks.
-- **Local embeddings.** `sentence-transformers` runs on a laptop, so indexing a 100-page filing costs nothing and keeps the documents on the machine.
-- **Refusal is a feature.** The prompt restricts the model to the retrieved passages and tells it to say when they don't contain the answer. A cited "not stated in the filing" beats a plausible guess.
-- **Citations by construction.** Every passage goes into the prompt with an index, and the answer must reference `[n]`. A reader can check every claim in one click.
+- **Keywords first.** Embeddings alone often returned text about a topic instead of the table with the figure. Six of the eight passages now come from keyword search, with extra weight for tables and financial statements.
+- **Tables stay whole.** Tables are only cut between rows, and each part repeats the title and header, so a figure keeps its year and unit.
+- **Refusing is a valid answer.** In finance a wrong figure is worse than no figure, so the system says when the passages do not contain the answer.
+- **Sources for every answer.** Each passage has a number, and the answer refers to it as `[n]`.
 
-## What I'd add next
+## Limits
 
-The next step is to measure it, not just demo it: a small labelled question set per filing to track **retrieval recall@k** and **answer faithfulness**; hybrid BM25 + vector retrieval for exact line items like "diluted EPS"; and table-aware parsing, because many financial facts live in tables that character windows split badly.
+The questions follow fixed templates and ask about figures in annual reports. Open questions about risks or strategy, and other filing types, were not measured. 50 questions is a small sample.
