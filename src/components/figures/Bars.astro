@@ -1,10 +1,10 @@
 ---
 /** Horizontal bars on a shared zero axis; handles negative values. */
 interface Row { label: string; value: number; display: string; tone?: 'pos' | 'neg' | 'accent' | 'muted' }
-interface Props { rows: Row[]; unit?: string }
-const { rows } = Astro.props;
+interface Props { rows: Row[]; unit?: string; full?: number }
+const { rows, full = 0 } = Astro.props;
 const min = Math.min(0, ...rows.map((r) => r.value));
-const max = Math.max(0, ...rows.map((r) => r.value));
+const max = Math.max(full, ...rows.map((r) => r.value));
 const span = max - min || 1;
 const zero = (-min / span) * 100;
 ---

@@ -1,0 +1,66 @@
+---
+title: A small model that reads annual reports
+kicker: LLM agent · fine-tuning · evaluation
+summary: I trained a 1.7B language model to search a company's annual report, take the right figures and calculate the answer. On 45 companies it had never seen, correct answers rose from 64 to 286 of 300.
+year: '2026'
+role: Solo project
+status: Open source · demo with all 400 test runs
+stack: [Python, PyTorch, Qwen3-1.7B, LoRA (PEFT), vLLM, BM25, SEC XBRL, Kaggle GPUs]
+track: ai
+order: { ai: 0.5, quant: 3.5 }
+headline: { value: '286 / 300', label: 'correct on 45 unseen companies' }
+metrics:
+  - { value: '64 → 286', label: 'of 300 standard questions, before and after training' }
+  - { value: '19 → 91', label: 'of 100 everyday questions' }
+  - { value: '60 / 60', label: 'standard questions without an answer recognised' }
+  - { value: '3,930', label: 'training examples, each checked' }
+links:
+  - { label: 'Demo', href: 'https://meetbabariya.github.io/filings-agent/' }
+  - { label: 'GitHub', href: 'https://github.com/MeetBabariya/filings-agent' }
+---
+import Figure from '@/components/figures/Figure.astro';
+import Pipeline from '@/components/figures/Pipeline.astro';
+import Bars from '@/components/figures/Bars.astro';
+
+## The question
+
+Large models can answer questions about company figures, but they are expensive to run and may answer from memory. Can a small open model learn to look the figure up, calculate with a tool, and say so when the report does not contain it?
+
+<Figure n="01" title="How it answers a question">
+  <Pipeline steps={[
+    { k: 'ask', t: 'Question', d: 'One or more companies' },
+    { k: 'search_report', t: 'Search', d: 'Three passages from that annual report' },
+    { k: 'read', t: 'Take the figure', d: 'Right row, year and unit' },
+    { k: 'calculator', t: 'Calculate', d: 'Arithmetic done by a tool' },
+    { k: 'answer', t: 'Answer', d: 'Or "not available"' },
+  ]} />
+</Figure>
+
+## Results
+
+Both models had the same tools, instructions and questions. The only difference is the training.
+
+<Figure n="02" title="Correct answers on 45 unseen companies">
+  <Bars full={100} rows={[
+    { label: 'Standard, untrained', value: 21.3, display: '64 of 300', tone: 'muted' },
+    { label: 'Standard, trained', value: 95.3, display: '286 of 300', tone: 'accent' },
+    { label: 'Everyday, untrained', value: 19, display: '19 of 100', tone: 'muted' },
+    { label: 'Everyday, trained', value: 91, display: '91 of 100', tone: 'accent' },
+  ]} />
+</Figure>
+
+You can step through [all 400 test questions](https://meetbabariya.github.io/filings-agent/) and see what the model searched, which figures it took and where it went wrong.
+
+## What made the difference
+
+The first training used only standard wording. On development companies that model got 135 of 150 standard questions right, but only 56 of 100 worded the way people ask. A better search alone did not help. Adding 1,670 examples in everyday wording raised the second number to 88.
+
+## How I kept the test fair
+
+- The 210 companies were split into 140 for training, 25 for development and 45 for the final test.
+- Model, code and questions were frozen before the final test, which ran once.
+- Correct answers come from the figures companies report to the SEC as structured data.
+
+## Limits
+
+The standard questions use the same templates as part of the training examples. The everyday questions cover similar calculations, and the search tool can find every figure they need. Questions about risks or strategy were not tested. The trained model still missed 23 of 400 questions, 16 of them with a wrong answer.

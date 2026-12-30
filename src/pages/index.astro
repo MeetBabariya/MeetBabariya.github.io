@@ -6,6 +6,7 @@ import Surface from '@/components/Surface.astro';
 import SmileExplorer from '@/components/SmileExplorer.astro';
 import Allocation from '@/components/Allocation.astro';
 import LiveAssistant from '@/components/figures/LiveAssistant.astro';
+import Bars from '@/components/figures/Bars.astro';
 import AgentScores from '@/components/figures/AgentScores.astro';
 import { experience, ranks, skills, archive, person } from '@/data/profile';
 import portrait from '@/assets/portrait-cut.png';
@@ -55,6 +56,20 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
       <div class="panel"><LiveAssistant /></div>
     </article>
 
+    <article class="feat f-agent" data-only="ai">
+      <div class="txt">
+        <h2 class="h2">A small model that reads annual reports</h2>
+        <p class="lede">I trained a small language model to search a company’s report, take the right figures and calculate the answer. Then I tested it once on 45 companies it had never seen.</p>
+        <p class="go"><a class="btn btn--solid" href="https://meetbabariya.github.io/filings-agent/" target="_blank" rel="noopener">Open the demo</a><a class="link" href="/work/filings-agent">See how it works</a></p>
+      </div>
+      <div class="panel" data-reveal><Bars full={100} rows={[
+        { label: 'Standard questions, before training', value: 21.3, display: '64 of 300', tone: 'muted' },
+        { label: 'After training', value: 95.3, display: '286 of 300', tone: 'accent' },
+        { label: 'Everyday questions, before training', value: 19, display: '19 of 100', tone: 'muted' },
+        { label: 'After training', value: 91, display: '91 of 100', tone: 'accent' },
+      ]} /></div>
+    </article>
+
     <article class="feat f-options">
       <div class="txt">
         <h2 class="h2">Which pricing model survives the market?</h2>
@@ -90,7 +105,7 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
     <h2 class="h2">More projects</h2>
     <ul>
       {more.map((w) => (
-        <li data-only={w.id === 'benchmark-design' ? 'quant' : undefined}><a href={`/work/${w.id}`}><span class="h3">{w.data.title}</span><span class="muted">{w.data.headline.value === '[n]' ? 'Answers from company filings, with sources' : w.id === 'quantpilot' ? 'Ranks traders and filters out luck' : `${w.data.headline.value} ${w.data.headline.label}`}</span></a></li>
+        <li data-only={['benchmark-design', 'filings-agent'].includes(w.id) ? 'quant' : undefined}><a href={`/work/${w.id}`}><span class="h3">{w.data.title}</span><span class="muted">{w.data.headline.value === '[n]' ? 'Answers from company filings, with sources' : w.id === 'quantpilot' ? 'Ranks traders and filters out luck' : `${w.data.headline.value} ${w.data.headline.label}`}</span></a></li>
       ))}
       <li data-only="ai"><a href="https://meetbabariya.github.io/portfolio-optimization-lab/" target="_blank" rel="noopener"><span class="h3">Portfolio optimisation lab</span><span class="muted">Eight allocation methods, 2004 to 2026</span></a></li>
       {archive.map((a) => <li><a href={a.href} target="_blank" rel="noopener"><span class="h3">{a.title}</span><span class="muted">{a.note}</span></a></li>)}
@@ -145,8 +160,8 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
   .cap { position: absolute; left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); bottom: 24px; font-size: 14.5px; max-width: min(36em, 38vw); color: var(--on-ground-2); }
 
   .work { display: flex; flex-direction: column; gap: clamp(88px, 11vw, 168px); }
-  .f-motor { order: 1; } .f-options { order: 2; } .f-third { order: 3; }
-  :global(html[data-lens='quant']) .f-motor { order: 4; }
+  .f-motor { order: 1; } .f-agent { order: 2; } .f-options { order: 3; } .f-third { order: 4; }
+  :global(html[data-lens='quant']) .f-motor { order: 5; }
   .feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 84px); align-items: center; }
   .feat .lede { margin-top: 20px; }
   .feat dl { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px 40px; }

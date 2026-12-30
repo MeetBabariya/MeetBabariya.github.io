@@ -41,7 +41,7 @@ export const ranks: { event: string; what: string; result: string; rank?: number
 ];
 
 export const skills: { group: string; items: string }[] = [
-  { group: 'AI and LLMs', items: 'AI agents and tool use, RAG, LLM evaluation, benchmark design, Claude and Gemini APIs' },
+  { group: 'AI and LLMs', items: 'AI agents and tool use, RAG, fine-tuning (LoRA), LLM evaluation, benchmark design, Claude and Gemini APIs' },
   { group: 'Machine learning', items: 'PyTorch, scikit-learn, Hugging Face, time series, computer vision' },
   { group: 'Quant and risk', items: 'Options pricing, volatility models, delta hedging, backtesting, Value-at-Risk, portfolio optimisation' },
   { group: 'Engineering', items: 'Python, SQL, TypeScript, FastAPI, PostgreSQL, Docker, GitHub Actions, Excel and VBA' },
