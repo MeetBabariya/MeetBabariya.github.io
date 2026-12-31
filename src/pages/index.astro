@@ -83,6 +83,20 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
       <div class="panel"><SmileExplorer /></div>
     </article>
 
+    <article class="feat f-credit" data-only="quant">
+      <div class="txt">
+        <h2 class="h2">The credit model that looked fine</h2>
+        <p class="lede">I tested a loan default model on 1.3 million later loans. It still ranked borrowers acceptably and its stability check stayed green, but far more people defaulted than it predicted. I did not approve it.</p>
+        <p class="go"><a class="btn btn--solid" href="/work/credit-risk-validation">See what I found</a><a class="link" href="https://github.com/MeetBabariya/credit-risk-validation/blob/main/reports/validation_report.pdf" target="_blank" rel="noopener">Validation report</a></p>
+      </div>
+      <div class="panel" data-reveal><Bars full={4.4} rows={[
+        { label: 'Defaults predicted for 2016 loans', value: 2.75, display: '2.8%', tone: 'muted' },
+        { label: 'What happened', value: 3.99, display: '4.0%', tone: 'accent' },
+        { label: 'Defaults predicted for 2017 loans', value: 2.62, display: '2.6%', tone: 'muted' },
+        { label: 'What happened', value: 3.77, display: '3.8%', tone: 'accent' },
+      ]} /></div>
+    </article>
+
     <article class="feat f-third" data-only="ai">
       <div class="txt">
         <h2 class="h2">Exams that AI agents can’t ace</h2>
@@ -105,7 +119,7 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
     <h2 class="h2">More projects</h2>
     <ul>
       {more.map((w) => (
-        <li data-only={['benchmark-design', 'filings-agent'].includes(w.id) ? 'quant' : undefined}><a href={`/work/${w.id}`}><span class="h3">{w.data.title}</span><span class="muted">{w.data.headline.value === '[n]' ? 'Answers from company filings, with sources' : w.id === 'quantpilot' ? 'Ranks traders and filters out luck' : `${w.data.headline.value} ${w.data.headline.label}`}</span></a></li>
+        <li data-only={['benchmark-design', 'filings-agent'].includes(w.id) ? 'quant' : w.id === 'credit-risk-validation' ? 'ai' : undefined}><a href={`/work/${w.id}`}><span class="h3">{w.data.title}</span><span class="muted">{w.data.headline.value === '[n]' ? 'Answers from company filings, with sources' : w.id === 'quantpilot' ? 'Ranks traders and filters out luck' : `${w.data.headline.value} ${w.data.headline.label}`}</span></a></li>
       ))}
       <li data-only="ai"><a href="https://meetbabariya.github.io/portfolio-optimization-lab/" target="_blank" rel="noopener"><span class="h3">Portfolio optimisation lab</span><span class="muted">Eight allocation methods, 2004 to 2026</span></a></li>
       {archive.map((a) => <li><a href={a.href} target="_blank" rel="noopener"><span class="h3">{a.title}</span><span class="muted">{a.note}</span></a></li>)}
@@ -160,8 +174,8 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
   .cap { position: absolute; left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); bottom: 24px; font-size: 14.5px; max-width: min(36em, 38vw); color: var(--on-ground-2); }
 
   .work { display: flex; flex-direction: column; gap: clamp(88px, 11vw, 168px); }
-  .f-motor { order: 1; } .f-agent { order: 2; } .f-options { order: 3; } .f-third { order: 4; }
-  :global(html[data-lens='quant']) .f-motor { order: 5; }
+  .f-motor { order: 1; } .f-agent { order: 2; } .f-options { order: 3; } .f-credit { order: 4; } .f-third { order: 5; }
+  :global(html[data-lens='quant']) .f-motor { order: 6; }
   .feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 84px); align-items: center; }
   .feat .lede { margin-top: 20px; }
   .feat dl { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px 40px; }

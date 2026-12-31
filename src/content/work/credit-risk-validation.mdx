@@ -1,0 +1,58 @@
+---
+title: The credit model that looked fine
+kicker: Credit risk · model validation
+summary: I built a scorecard that predicts loan defaults and validated it on 1.3 million later loans. It still ranked borrowers acceptably and its stability check stayed green, but actual defaults were about 45% above the prediction. So I did not approve it.
+year: '2026'
+role: Solo project
+status: Open source · full validation report
+stack: [Python, scikit-learn, statsmodels, SciPy, pandas, LaTeX]
+track: quant
+order: { ai: 3.2, quant: 0 }
+headline: { value: '1.72M', label: 'loans in a full credit model validation' }
+metrics:
+  - { value: '0.67', label: 'AUC on loans from 2016 and 2017' }
+  - { value: '+45%', label: 'defaults above prediction in 2016' }
+  - { value: '0.002', label: 'score PSI in 2016, a green light' }
+  - { value: '10 / 10', label: 'rating grades with a PD that is too low' }
+links:
+  - { label: 'Validation report', href: 'https://github.com/MeetBabariya/credit-risk-validation/blob/main/reports/validation_report.pdf' }
+  - { label: 'GitHub', href: 'https://github.com/MeetBabariya/credit-risk-validation' }
+---
+import Figure from '@/components/figures/Figure.astro';
+import Bars from '@/components/figures/Bars.astro';
+
+## The question
+
+Banks estimate the probability that a borrower defaults within 12 months, and set aside money based on it. If that number is too low, the bank is not prepared. An independent team therefore has to check the model. I did this for a scorecard I built on public consumer loans.
+
+## Rules first, results second
+
+I wrote down every test and its limits [before I saw any result](https://github.com/MeetBabariya/credit-risk-validation/blob/main/VALIDATION_PLAN.md). The scorecard was built on loans from 2012 to 2014 and tested on loans from 2015, 2016 and 2017.
+
+<Figure n="01" title="Loans that defaulted within 12 months">
+  <Bars full={4.4} rows={[
+    { label: '2016, predicted', value: 2.75, display: '2.8%', tone: 'muted' },
+    { label: '2016, actual', value: 3.99, display: '4.0%', tone: 'accent' },
+    { label: '2017, predicted', value: 2.62, display: '2.6%', tone: 'muted' },
+    { label: '2017, actual', value: 3.77, display: '3.8%', tone: 'accent' },
+  ]} />
+</Figure>
+
+## What I found
+
+- **The order was right, the level was wrong.** The scorecard still separated riskier from safer borrowers, but in 2016 and 2017 the predicted default rate was too low in all ten rating grades.
+- **The usual stability check did not warn.** It compares the mix of scores, and that mix stayed the same. The same score simply meant more risk than before.
+- **Recalibration came too late.** Adjusted on 2015 loans, the model still predicted too few defaults in 2016 and 2017. Outcomes take 12 months to complete, so the newest loans cannot help in time.
+- **The lender's own grade ranked better** on later loans, by about 0.035 AUC.
+
+## Decision
+
+Not approved for estimating default probabilities. It can be used for ranking only, with actual defaults compared to predictions in every grade.
+
+## How I checked myself
+
+A recount of the raw file with separate code gave the same loans and defaults. A comparison with a second library showed that my first solver setting had stopped too early. I fixed it, added a test and reran everything. No traffic light changed.
+
+## Limits
+
+The data has no monthly payment history, so the default date is estimated. I tested other assumptions and the findings held. It covers accepted loans only and no recession, and I did not identify why defaults rose.
