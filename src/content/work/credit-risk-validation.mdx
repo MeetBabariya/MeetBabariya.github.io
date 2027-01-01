@@ -1,21 +1,22 @@
 ---
 title: The credit model that looked fine
 kicker: Credit risk · model validation
-summary: I built a scorecard that predicts loan defaults and validated it on 1.3 million later loans. It still ranked borrowers acceptably and its stability check stayed green, but actual defaults were about 45% above the prediction. So I did not approve it.
+summary: I built a scorecard that predicts loan defaults and validated it on 1.3 million later loans. It still ranked borrowers acceptably and its stability check stayed green, but actual defaults were about 45% above the prediction. So I rejected it, repaired it and tested it again on loans it had never seen.
 year: '2026'
 role: Solo project
-status: Open source · full validation report
+status: Open source · two validation reports
 stack: [Python, scikit-learn, statsmodels, SciPy, pandas, LaTeX]
 track: quant
 order: { ai: 3.2, quant: 0 }
 headline: { value: '1.72M', label: 'loans in a full credit model validation' }
 metrics:
-  - { value: '0.67', label: 'AUC on loans from 2016 and 2017' }
-  - { value: '+45%', label: 'defaults above prediction in 2016' }
-  - { value: '0.002', label: 'score PSI in 2016, a green light' }
-  - { value: '10 / 10', label: 'rating grades with a PD that is too low' }
+  - { value: '+45%', label: 'version 1: defaults above prediction in 2016' }
+  - { value: '10 → 0', label: 'of 10 rating grades with a PD that is too low' }
+  - { value: '69,093', label: 'unseen loans in the final test, run once' }
+  - { value: '0.68', label: 'AUC of version 2 in that test' }
 links:
-  - { label: 'Validation report', href: 'https://github.com/MeetBabariya/credit-risk-validation/blob/main/reports/validation_report.pdf' }
+  - { label: 'Report, version 2', href: 'https://github.com/MeetBabariya/credit-risk-validation/blob/main/reports/v2_report.pdf' }
+  - { label: 'Report, version 1', href: 'https://github.com/MeetBabariya/credit-risk-validation/blob/main/reports/validation_report.pdf' }
   - { label: 'GitHub', href: 'https://github.com/MeetBabariya/credit-risk-validation' }
 ---
 import Figure from '@/components/figures/Figure.astro';
@@ -38,16 +39,35 @@ I wrote down every test and its limits [before I saw any result](https://github.
   ]} />
 </Figure>
 
-## What I found
+## What I found in version 1
 
 - **The order was right, the level was wrong.** The scorecard still separated riskier from safer borrowers, but in 2016 and 2017 the predicted default rate was too low in all ten rating grades.
 - **The usual stability check did not warn.** It compares the mix of scores, and that mix stayed the same. The same score simply meant more risk than before.
 - **Recalibration came too late.** Adjusted on 2015 loans, the model still predicted too few defaults in 2016 and 2017. Outcomes take 12 months to complete, so the newest loans cannot help in time.
 - **The lender's own grade ranked better** on later loans, by about 0.035 AUC.
 
-## Decision
+**Decision: not approved** for estimating default probabilities.
 
-Not approved for estimating default probabilities. It can be used for ranking only, with actual defaults compared to predictions in every grade.
+## The repair
+
+I wrote a second plan before building version 2. I removed the income variable that had behaved inconsistently, added more credit history data, and updated the predicted level every month using only results known at that time. A 15.5% safety margin comes on top.
+
+Then I tested it once, on loans from January and February 2018.
+
+<Figure n="02" title="Final test: defaults within 12 months, 2018 loans">
+  <Bars full={5} rows={[
+    { label: 'Predicted', value: 3.65, display: '3.7%', tone: 'muted' },
+    { label: 'Predicted, with margin', value: 4.22, display: '4.2%', tone: 'muted' },
+    { label: 'Actual', value: 3.64, display: '3.6%', tone: 'accent' },
+  ]} />
+</Figure>
+
+**Decision: approved** under the same rule that rejected version 1. I recommend conditions: compare defaults with predictions in every grade each month, keep the margin, and test again when risk rises.
+
+## What did not work
+
+- **My early-warning idea.** I expected loans that stop paying within two months to show rising risk sooner. Waiting for full 12-month results was more accurate.
+- **The update still reacts late when risk rises.** In 2016, defaults would have been 29% above prediction, or 12% with the margin.
 
 ## How I checked myself
 
@@ -55,4 +75,4 @@ A recount of the raw file with separate code gave the same loans and defaults. A
 
 ## Limits
 
-The data has no monthly payment history, so the default date is estimated. I tested other assumptions and the findings held. It covers accepted loans only and no recession, and I did not identify why defaults rose.
+The data has no monthly payment history, so the default date is estimated. I tested other assumptions and the findings held. It covers accepted loans only and no recession, and I did not identify why defaults rose. The final test covers two calm months.

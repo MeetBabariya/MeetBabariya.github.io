@@ -86,8 +86,8 @@ const more = work.filter((w) => !shown.includes(w.id)).sort((a, b) => a.data.ord
     <article class="feat f-credit" data-only="quant">
       <div class="txt">
         <h2 class="h2">The credit model that looked fine</h2>
-        <p class="lede">I tested a loan default model on 1.3 million later loans. It still ranked borrowers acceptably and its stability check stayed green, but far more people defaulted than it predicted. I did not approve it.</p>
-        <p class="go"><a class="btn btn--solid" href="/work/credit-risk-validation">See what I found</a><a class="link" href="https://github.com/MeetBabariya/credit-risk-validation/blob/main/reports/validation_report.pdf" target="_blank" rel="noopener">Validation report</a></p>
+        <p class="lede">I tested a loan default model on 1.3 million later loans. It still ranked borrowers acceptably and its stability check stayed green, but far more people defaulted than it predicted. I rejected it, repaired it, and the new version passed a test on loans it had never seen.</p>
+        <p class="go"><a class="btn btn--solid" href="/work/credit-risk-validation">See what I found</a><a class="link" href="https://github.com/MeetBabariya/credit-risk-validation/blob/main/reports/v2_report.pdf" target="_blank" rel="noopener">Validation report</a></p>
       </div>
       <div class="panel" data-reveal><Bars full={4.4} rows={[
         { label: 'Defaults predicted for 2016 loans', value: 2.75, display: '2.8%', tone: 'muted' },
